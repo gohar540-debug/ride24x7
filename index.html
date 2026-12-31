@@ -31,5 +31,24 @@
             <div class="stat-card"><h3>Unassigned Queue</h3><p>250</p></div>
         </div>
     </main>
+<script>
+  function addNewJob() {
+    const queue = document.getElementById('right-stats');
+    const locations = ['Station Road', 'High Street', 'Airport', 'Market Square', 'Central'];
+    const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+    
+    const newCard = document.createElement('div');
+    newCard.className = 'stat-card';
+    newCard.innerHTML = `<h3>New Job Incoming</h3><p>${randomLocation}</p>`;
+    
+    if (queue) {
+      queue.appendChild(newCard);
+    }
+  }
+
+  // Adds a new job automatically every 10 seconds
+  setInterval(addNewJob, 10000);
+</script>
+
 </body>
 </html>
